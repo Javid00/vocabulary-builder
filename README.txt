@@ -1,9 +1,13 @@
-Vocabulary Builder iPhone Home Screen App
+Vocabulary Builder Cloud Edition (Supabase)
 
-1. Extract this ZIP.
-2. Upload the four files (index.html, manifest.webmanifest, sw.js, icon.svg) together to the root of an HTTPS static website (for example GitHub Pages or Netlify).
-3. Open the HTTPS website in Safari on iPhone.
-4. Tap Share > Add to Home Screen > Add (enable Open as Web App if offered).
-5. Open the new Home Screen icon.
+IMPORTANT: Before deploying, open your OLD installed iPhone app and export your words from Stats > Export JSON. Save that backup somewhere safe. Updating the application does NOT automatically migrate old local words.
 
-Dictionary lookup requires internet. Previously saved words remain available offline after the app has loaded. Data is stored locally on that device/browser. Use Stats > Export JSON to back up words. Imported JSON can restore the existing Python words.json records. Installing the app on a different origin or browser does not automatically transfer saved words.
+Upload these seven files into the root of your existing GitHub Pages repository, replacing matching names: index.html, style.css, app.js, storage.js, sw.js, manifest.webmanifest, icon.svg.
+
+Sign in with your Supabase Authentication email/password. Your vocabulary is now saved to Supabase public.vocabulary, protected by your existing RLS policies. Open Stats > Import JSON and select the previously exported backup to merge existing words into cloud. Test by adding a word, closing and reopening the app, and checking it on another device.
+
+The Supabase publishable key is safe in browser code ONLY when RLS and auth are correctly configured. NEVER place a service_role or secret key in this repository.
+
+This cloud version requires internet for sign-in and reading/writing vocabulary; offline editing is not supported. Browser session credentials are stored in localStorage; avoid using shared devices. If the app is reinstalled or browser data cleared, sign in again. Original local vocabulary is not deleted by this release.
+
+If a login or data request fails, verify Email authentication, the vocabulary table and its RLS SELECT/INSERT/UPDATE/DELETE policies, and the project URL/key. Do not share your password.
